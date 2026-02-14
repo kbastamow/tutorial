@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Chen - Creative Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            transition: all 0.5s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            padding: 60px 40px;
+            margin: 40px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .about h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .about p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .portfolio {
+            margin: 40px 0;
+        }
+
+        .portfolio h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .work-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .work-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-info h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .work-info p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            padding: 60px 40px;
+            margin: 40px 0;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .contact h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .contact p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+            background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, rgba(248,249,255,0.5) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Theme 2 - Ocean Blue */
+        body.theme-ocean {
+            background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%);
+        }
+
+        body.theme-ocean header {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+        }
+
+        body.theme-ocean .work-image {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+        }
+
+        body.theme-ocean .about,
+        body.theme-ocean .contact {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+        }
+
+        body.theme-ocean .about h2,
+        body.theme-ocean .contact h2,
+        body.theme-ocean .portfolio h2 {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.theme-ocean .contact-links a {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        body.theme-ocean .contact-links a:hover {
+            box-shadow: 0 6px 20px rgba(0, 188, 212, 0.5);
+        }
+
+        body.theme-ocean .theme-toggle {
+            background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+        }
+
+        body.theme-ocean .theme-toggle:hover {
+            box-shadow: 0 6px 20px rgba(0, 188, 212, 0.6);
+        }
+
+        body.theme-ocean .work-item {
+            background: linear-gradient(135deg, #ffffff 0%, #e0f7fa 100%);
+        }
+
+        /* Theme 3 - Sunset Orange */
+        body.theme-sunset {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%);
+        }
+
+        body.theme-sunset header {
+            background: linear-gradient(135deg, #ff6f00 0%, #ff3d00 100%);
+        }
+
+        body.theme-sunset .work-image {
+            background: linear-gradient(135deg, #ff6f00 0%, #ff3d00 100%);
+        }
+
+        body.theme-sunset .about,
+        body.theme-sunset .contact {
+            background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+        }
+
+        body.theme-sunset .about h2,
+        body.theme-sunset .contact h2,
+        body.theme-sunset .portfolio h2 {
+            background: linear-gradient(135deg, #ff6f00 0%, #ff3d00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.theme-sunset .contact-links a {
+            background: linear-gradient(135deg, #ff6f00 0%, #ff3d00 100%);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.3);
+        }
+
+        body.theme-sunset .contact-links a:hover {
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.5);
+        }
+
+        body.theme-sunset .theme-toggle {
+            background: linear-gradient(135deg, #ff6f00 0%, #ff3d00 100%);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+        }
+
+        body.theme-sunset .theme-toggle:hover {
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.6);
+        }
+
+        body.theme-sunset .work-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+        }
+
+        /* Theme 4 - Forest Green */
+        body.theme-forest {
+            background: linear-gradient(135deg, #e8f5e9 0%, #a5d6a7 100%);
+        }
+
+        body.theme-forest header {
+            background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
+        }
+
+        body.theme-forest .work-image {
+            background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
+        }
+
+        body.theme-forest .about,
+        body.theme-forest .contact {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+        }
+
+        body.theme-forest .about h2,
+        body.theme-forest .contact h2,
+        body.theme-forest .portfolio h2 {
+            background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.theme-forest .contact-links a {
+            background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
+            box-shadow: 0 4px 15px rgba(56, 142, 60, 0.3);
+        }
+
+        body.theme-forest .contact-links a:hover {
+            box-shadow: 0 6px 20px rgba(56, 142, 60, 0.5);
+        }
+
+        body.theme-forest .theme-toggle {
+            background: linear-gradient(135deg, #388e3c 0%, #1b5e20 100%);
+            box-shadow: 0 4px 15px rgba(56, 142, 60, 0.4);
+        }
+
+        body.theme-forest .theme-toggle:hover {
+            box-shadow: 0 6px 20px rgba(56, 142, 60, 0.6);
+        }
+
+        body.theme-forest .work-item {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .about, .contact {
+                padding: 40px 20px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 10px 20px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="changeTheme()">Change Colors</button>
+
+    <header>
+        <h1>Sarah Chen</h1>
+        <p>Creative Designer & Visual Storyteller</p>
+    </header>
+
+    <div class="container">
+        <section class="about">
+            <h2>About</h2>
+            <p>
+                With over 5 years of experience in design, I specialize in creating beautiful,
+                functional experiences that connect with people. From branding to digital design,
+                my work focuses on clean aesthetics and thoughtful details that make a difference.
+            </p>
+        </section>
+
+        <section class="portfolio">
+            <h2>Featured Work</h2>
+            <div class="work-grid">
+                <div class="work-item">
+                    <div class="work-image">Brand Identity</div>
+                    <div class="work-info">
+                        <h3>Minimal Studio</h3>
+                        <p>Complete brand identity design for a modern architecture firm</p>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-image">UI/UX Design</div>
+                    <div class="work-info">
+                        <h3>Mobile Banking App</h3>
+                        <p>User interface design for a next-generation banking experience</p>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-image">Packaging Design</div>
+                    <div class="work-info">
+                        <h3>Organic Tea Co.</h3>
+                        <p>Eco-friendly packaging design for premium tea products</p>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-image">Web Design</div>
+                    <div class="work-info">
+                        <h3>Portfolio Website</h3>
+                        <p>Clean, responsive website for a creative photographer</p>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-image">Illustration</div>
+                    <div class="work-info">
+                        <h3>Editorial Series</h3>
+                        <p>Custom illustrations for a lifestyle magazine</p>
+                    </div>
+                </div>
+
+                <div class="work-item">
+                    <div class="work-image">Print Design</div>
+                    <div class="work-info">
+                        <h3>Event Branding</h3>
+                        <p>Complete visual identity for annual design conference</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2>Let's Work Together</h2>
+            <p>Interested in collaborating? I'd love to hear about your project.</p>
+            <div class="contact-links">
+                <a href="mailto:sarah@example.com">Email Me</a>
+                <a href="#">View Full Portfolio</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sarah Chen. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentTheme = 0;
+        const themes = ['', 'theme-ocean', 'theme-sunset', 'theme-forest'];
+
+        function changeTheme() {
+            // Remove current theme
+            document.body.className = '';
+
+            // Move to next theme
+            currentTheme = (currentTheme + 1) % themes.length;
+
+            // Apply new theme
+            if (themes[currentTheme]) {
+                document.body.classList.add(themes[currentTheme]);
+            }
+        }
+    </script>
+</body>
+</html>
